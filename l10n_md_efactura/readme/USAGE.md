@@ -10,7 +10,7 @@ Status*.
 **Step 4 — Fetch the vendor bills.** Go to *Accounting > Vendors > Fetch from e-Factura (Moldova)*. The
 scheduled action also fetches them. Check each draft bill before you post it.
 
-### Special cases
+**Special cases**
 
 - **To be checked**: the service did not answer, and the invoice may be registered. Click *Update
   Status*, or send the invoice again: Odoo searches for it first.

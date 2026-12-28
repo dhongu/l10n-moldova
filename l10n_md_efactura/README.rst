@@ -105,8 +105,7 @@ updates them every 4 hours. To update them now, click *Update Status*.
 from e-Factura (Moldova)*. The scheduled action also fetches them. Check
 each draft bill before you post it.
 
-Special cases
-~~~~~~~~~~~~~
+**Special cases**
 
 - **To be checked**: the service did not answer, and the invoice may be
   registered. Click *Update Status*, or send the invoice again: Odoo
