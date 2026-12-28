@@ -163,6 +163,7 @@ class AccountMove(models.Model):
         rows = etree.SubElement(info, "Merchandises")
         base_lines, _tax_lines = self._get_rounded_base_and_tax_lines()
         for index, base_line in enumerate(base_lines, start=1):
+            # amounts in the currency of the company (MDL); those of the invoice end in `_currency`
             details = base_line["tax_details"]
             line = base_line["record"]
             quantity = base_line["quantity"]
@@ -239,13 +240,20 @@ class AccountMove(models.Model):
 
     def _l10n_md_efactura_find(self, client):
         """Search the invoice in SFS. The first search has no status; then each status is tried,
-        because the guide does not say what a search without status returns."""
+        because the guide does not say what a search without status returns.
+
+        The known status comes first. „Draft” is skipped for a signed invoice, but an invoice „To be
+        checked” is searched everywhere, because it is sent again when it is not found."""
         self.ensure_one()
         if self.l10n_md_efactura_number:
             criteria = {"seria": self.l10n_md_efactura_seria, "number": self.l10n_md_efactura_number}
         else:
             criteria = {"external_id": self.l10n_md_efactura_uid}
-        for status in (None, *SFS_STATUS):
+        state = self.l10n_md_efactura_state
+        statuses = sorted(SFS_STATUS, key=lambda status: SFS_STATUS[status] != state)
+        if state not in ("to_check", "draft"):
+            statuses.remove("0")
+        for status in (None, *statuses):
             if found := client.search(ROLE_SUPPLIER, status=status, **criteria):
                 return found[0]
         return None
@@ -478,8 +486,10 @@ class AccountMove(models.Model):
                     "|",
                     ("l10n_md_efactura_state", "=", "to_check"),
                     ("invoice_date", ">=", oldest),
-                ]
+                ],
+                order="write_date, id",  # after an interrupted run, continue with the others
             )
+            unavailable = False
             for move in followed:
                 if not move.try_lock_for_update():
                     continue
@@ -487,7 +497,13 @@ class AccountMove(models.Model):
                     move._l10n_md_efactura_update_status(client)
                 except EfacturaError as error:
                     _logger.warning("e-Factura: status of %s was not updated: %s", move.name, error)
-                self.env["ir.cron"]._commit_progress(1)
+                    unavailable = error.unavailable
+                if not self.env["ir.cron"]._commit_progress(1):
+                    return
+                if unavailable:
+                    break
+            if unavailable:
+                continue
             try:
                 self._l10n_md_efactura_fetch_bills(company)
             except EfacturaError as error:

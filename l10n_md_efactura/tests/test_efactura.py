@@ -198,6 +198,21 @@ class TestEfactura(AccountTestInvoicingCommon):
             },
         )
 
+    def test_foreign_currency(self):
+        """An invoice in another currency is sent with its amounts in MDL."""
+        euro = self.env.ref("base.EUR")
+        euro.active = True
+        self.env["res.currency.rate"].create(
+            {"currency_id": euro.id, "company_id": self.company.id, "name": "2026-12-01", "inverse_company_rate": 20}
+        )
+        invoice = self._invoice(currency_id=euro.id)
+        self.assertEqual((invoice.amount_total, invoice.amount_total_signed), (324, 6480))
+        row = find(parse_xml(invoice._l10n_md_efactura_build_xml("id")), "Row")
+        self.assertEqual(
+            [row.get(name) for name in ("UnitPriceWithoutTVA", "TotalPriceWithoutTVA", "TotalTVA", "TotalPrice")],
+            ["1800.00", "5400.00", "1080.00", "6480.00"],
+        )
+
     def test_request_field_order(self):
         """The service reads the elements in the order of its contract."""
         self._send(self._invoice())
@@ -380,3 +395,31 @@ class TestEfactura(AccountTestInvoicingCommon):
         with patch.object(self.env.registry["ir.cron"], "_commit_progress", return_value=1):
             self.env["account.move"]._cron_l10n_md_efactura()
         self.assertEqual(invoice.l10n_md_efactura_state, "accepted")
+
+    @mute_logger("odoo.addons.l10n_md_efactura.models.account_move")
+    def test_cron_service_unavailable(self):
+        """When the service does not answer, the scheduled action stops after the first call."""
+        invoices = self._invoice() + self._invoice()
+        for invoice in invoices:
+            self._send(invoice)
+        with (
+            patch.object(self.env.registry["ir.cron"], "_commit_progress", return_value=1),
+            patch.object(
+                self.env.registry["account.move"], "_l10n_md_efactura_fetch_bills", side_effect=AssertionError
+            ),
+            patch(
+                "odoo.addons.l10n_md_efactura.efactura_client.requests.post", side_effect=requests.ReadTimeout
+            ) as post,
+        ):
+            self.env["account.move"]._cron_l10n_md_efactura()
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(set(invoices.mapped("l10n_md_efactura_state")), {"draft"})
+
+    def test_search_known_status(self):
+        """The search starts with the known status and skips the drafts for a signed invoice."""
+        invoice = self._invoice()
+        invoice.write({"l10n_md_efactura_state": "sent", "l10n_md_efactura_number": "1"})
+        self.assertFalse(invoice._l10n_md_efactura_find(self.company._l10n_md_efactura_get_client()))
+        statuses = [text(find(request, "Parameters"), "InvoiceStatus") for _name, request in self.sfs.calls]
+        self.assertEqual(statuses[:2], ["", "7"])
+        self.assertNotIn("0", statuses)

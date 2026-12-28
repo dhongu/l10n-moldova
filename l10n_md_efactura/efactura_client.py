@@ -36,11 +36,16 @@ READ_TIMEOUT = 60
 
 
 class EfacturaError(Exception):
-    """Failed call. `ambiguous` means that SFS may have processed the request anyway."""
+    """Failed call.
 
-    def __init__(self, message, ambiguous=False):
+    `ambiguous`: SFS may have processed the request anyway.
+    `unavailable`: the service does not answer, so other calls would fail too.
+    """
+
+    def __init__(self, message, ambiguous=False, unavailable=False):
         super().__init__(message)
         self.ambiguous = ambiguous
+        self.unavailable = unavailable
 
 
 def parse_xml(content):
@@ -112,9 +117,11 @@ class EfacturaClient:
                 timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
             )
         except requests.ConnectTimeout as error:
-            raise EfacturaError(self.env._("The e-Factura service cannot be reached.")) from error
+            raise EfacturaError(self.env._("The e-Factura service cannot be reached."), unavailable=True) from error
         except requests.RequestException as error:
-            raise EfacturaError(self.env._("The e-Factura service did not answer."), ambiguous=write) from error
+            raise EfacturaError(
+                self.env._("The e-Factura service did not answer."), ambiguous=write, unavailable=True
+            ) from error
 
         try:
             root = parse_xml(response.content)
@@ -125,7 +132,7 @@ class EfacturaClient:
                 "The e-Factura service answered with HTTP status %s and no valid message.", response.status_code
             )
             refused = 400 <= response.status_code < 500
-            raise EfacturaError(message, ambiguous=write and not refused)
+            raise EfacturaError(message, ambiguous=write and not refused, unavailable=True)
 
         fault = find(root, "Fault")
         if fault is not None:
