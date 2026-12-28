@@ -8,10 +8,12 @@ kept together here: this is the only file to change if the service answers diffe
 """
 
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 
 import requests
 from lxml import etree
+
+from odoo import fields
 
 DEFAULT_ENDPOINT = "https://efactura-api.sfs.md/Service.svc"
 
@@ -68,7 +70,7 @@ class EfacturaClient:
     # ---------------------------------------------------------------- transport
 
     def _envelope(self, operation, values):
-        now = datetime.now(UTC).replace(microsecond=0)
+        now = fields.Datetime.now()  # UTC
         nsmap = {"soap": NS_SOAP, "tns": NS_SERVICE, "ax": NS_MODEL, "wsse": NS_WSSE, "wsu": NS_WSU}
         envelope = etree.Element(f"{{{NS_SOAP}}}Envelope", nsmap=nsmap)
         header = etree.SubElement(envelope, f"{{{NS_SOAP}}}Header")
