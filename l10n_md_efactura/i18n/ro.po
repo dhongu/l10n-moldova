@@ -1,0 +1,491 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_md_efactura
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"PO-Revision-Date: 2026-12-28 11:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "%s: the Tax ID is missing or is not a valid IDNO."
+msgstr "%s: codul fiscal lipsește sau nu este un IDNO valid."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "%s: the bank account is missing."
+msgstr "%s: contul bancar lipsește."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "%s: the street and the city are required."
+msgstr "%s: strada și localitatea sunt obligatorii."
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+msgid "API Password"
+msgstr "Parolă API"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+msgid "API User"
+msgstr "Utilizator API"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__accepted
+msgid "Accepted by buyer"
+msgstr "Acceptată de cumpărător"
+
+#. module: l10n_md_efactura
+#: model:ir.model,name:l10n_md_efactura.model_account_move_send
+msgid "Account Move Send"
+msgstr "Trimitere notă contabilă"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__archived
+msgid "Archived"
+msgstr "Arhivată"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__cancelled
+msgid "Cancelled by supplier"
+msgstr "Anulată de furnizor"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,help:l10n_md_efactura.field_res_partner__l10n_md_vat_code
+#: model:ir.model.fields,help:l10n_md_efactura.field_res_users__l10n_md_vat_code
+msgid ""
+"Code of the VAT registration. It is not the IDNO, which goes in the Tax ID "
+"field."
+msgstr "Codul de înregistrare în scopuri de TVA. Nu este IDNO-ul, care se scrie în câmpul Cod fiscal."
+
+#. module: l10n_md_efactura
+#: model:ir.model,name:l10n_md_efactura.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: l10n_md_efactura
+#: model:ir.model,name:l10n_md_efactura.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: l10n_md_efactura
+#: model:ir.model,name:l10n_md_efactura.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.view_move_form
+msgid ""
+"Did you check in the SFS portal that this invoice is not there? If it is, "
+"sending it again creates a duplicate."
+msgstr "Ați verificat în portalul SFS că factura nu există acolo? Dacă există, o nouă trimitere creează un duplicat."
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__draft
+msgid "Draft in e-Factura"
+msgstr "Ciornă în e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.actions.server,name:l10n_md_efactura.action_fetch_bills
+msgid "Fetch Bills from e-Factura"
+msgstr "Preluare facturi din e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.ui.menu,name:l10n_md_efactura.menu_fetch_bills
+msgid "Fetch from e-Factura (Moldova)"
+msgstr "Preluare din e-Factura (Moldova)"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/res_company.py:0
+msgid "Fill in the e-Factura API user and password of %s in Settings."
+msgstr "Completați în Setări utilizatorul API și parola e-Factura pentru %s."
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_number
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_number
+msgid "Fiscal Number"
+msgstr "Număr fiscal"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_seria
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_seria
+msgid "Fiscal Series"
+msgstr "Serie fiscală"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move_send__id
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,help:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_uid
+#: model:ir.model.fields,help:l10n_md_efactura.field_account_move__l10n_md_efactura_uid
+msgid ""
+"Identifier written in the invoice sent to e-Factura. The invoice is searched"
+" there by it."
+msgstr "Identificatorul scris în factura trimisă la e-Factura. Factura se caută acolo după el."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Invoice %s is active in e-Factura. Cancel it in the SFS portal first."
+msgstr "Factura %s este activă în e-Factura. Anulați-o întâi în portalul SFS."
+
+#. module: l10n_md_efactura
+#: model:ir.model,name:l10n_md_efactura.model_account_move
+msgid "Journal Entry"
+msgstr "Notă contabilă"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__l10n_md_efactura_last_fetch
+msgid "Last e-Factura Fetch"
+msgstr "Ultima preluare din e-Factura"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Line “%s” has no quantity."
+msgstr "Linia „%s” nu are cantitate."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Line “%s” must have exactly one percentage VAT."
+msgstr "Linia „%s” trebuie să aibă exact o cotă procentuală de TVA."
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.view_partner_form
+msgid "Moldova"
+msgstr "Moldova"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "New bills: %s"
+msgstr "Facturi noi: %s"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "No purchase VAT for “%(rate)s”: line “%(line)s”."
+msgstr "Nu există TVA de achiziție pentru „%(rate)s”: linia „%(line)s”."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Only an accounting administrator can reset the e-Factura status."
+msgstr "Doar un administrator de contabilitate poate reseta starea e-Factura."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Only an unsigned invoice can be reset."
+msgstr "Se poate reseta doar o factură nesemnată."
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__rejected
+msgid "Rejected by buyer"
+msgstr "Refuzată de cumpărător"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.view_move_form
+msgid "Reset e-Factura Status"
+msgstr "Resetare stare e-Factura"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+msgid ""
+"Send invoices to the e-Factura system of the State Tax Service and fetch "
+"vendor bills. The invoices are signed in the SFS portal."
+msgstr "Trimiteți facturile în sistemul e-Factura al Serviciului Fiscal de Stat și preluați facturile de la furnizori. Facturile se semnează în portalul SFS."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move_send.py:0
+msgid "Send to e-Factura (Moldova)"
+msgstr "Trimitere la e-Factura (Moldova)"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__sent
+msgid "Sent to buyer"
+msgstr "Trimisă la cumpărător"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+msgid "Service Address"
+msgstr "Adresa serviciului"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__buyer_signed
+msgid "Signed by buyer"
+msgstr "Semnată de cumpărător"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__supplier_signed
+msgid "Signed by supplier"
+msgstr "Semnată de furnizor"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+msgid "Test Connection"
+msgstr "Testare conexiune"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/res_config_settings.py:0
+msgid "The Tax ID of the company is not a valid IDNO."
+msgstr "Codul fiscal al companiei nu este un IDNO valid."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "The answer of the e-Factura service is not complete."
+msgstr "Răspunsul serviciului e-Factura nu este complet."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The buyer rejected the invoice in e-Factura. %s"
+msgstr "Cumpărătorul a refuzat factura în e-Factura. %s"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/res_config_settings.py:0
+msgid "The connection works, but e-Factura does not know the IDNO %s."
+msgstr "Conexiunea funcționează, dar e-Factura nu cunoaște IDNO-ul %s."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/res_config_settings.py:0
+msgid "The connection works. Company: %s"
+msgstr "Conexiunea funcționează. Companie: %s"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The currency of the company must be MDL."
+msgstr "Moneda companiei trebuie să fie MDL."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid ""
+"The e-Factura service answered with HTTP status %s and no valid message."
+msgstr "Serviciul e-Factura a răspuns cu starea HTTP %s, fără un mesaj valid."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "The e-Factura service cannot be reached."
+msgstr "Serviciul e-Factura nu poate fi accesat."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "The e-Factura service did not answer."
+msgstr "Serviciul e-Factura nu a răspuns."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The e-Factura status was reset by hand."
+msgstr "Starea e-Factura a fost resetată manual."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The invoice is already active in e-Factura."
+msgstr "Factura este deja activă în e-Factura."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid ""
+"The invoice may be registered. Update its status before you send it again."
+msgstr "Este posibil ca factura să fie înregistrată. Actualizați starea înainte de o nouă trimitere."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The invoice received from e-Factura has no lines."
+msgstr "Factura primită din e-Factura nu are linii."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The invoice received from e-Factura has no supplier."
+msgstr "Factura primită din e-Factura nu are furnizor."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move_send.py:0
+msgid "The invoice was not sent to e-Factura"
+msgstr "Factura nu a fost trimisă la e-Factura"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The supplier received from e-Factura has no IDNO."
+msgstr "Furnizorul primit din e-Factura nu are IDNO."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "The total in e-Factura is %(sfs)s, in Odoo %(odoo)s."
+msgstr "Totalul în e-Factura este %(sfs)s, iar în Odoo %(odoo)s."
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__to_check
+msgid "To be checked"
+msgstr "De verificat"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields.selection,name:l10n_md_efactura.selection__account_move__l10n_md_efactura_state__transported
+msgid "Transported"
+msgstr "Transportată"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "Unknown e-Factura status: %s"
+msgstr "Stare e-Factura necunoscută: %s"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.view_move_form
+msgid "Update Status"
+msgstr "Actualizare stare"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__l10n_md_efactura_enabled
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__l10n_md_efactura_enabled
+msgid "Use e-Factura (Moldova)"
+msgstr "Folosește e-Factura (Moldova)"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_partner__l10n_md_vat_code
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_users__l10n_md_vat_code
+msgid "VAT Code (Moldova)"
+msgstr "Cod TVA (Moldova)"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__l10n_md_efactura_password
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__l10n_md_efactura_password
+msgid "e-Factura API Password"
+msgstr "Parolă API e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__l10n_md_efactura_username
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__l10n_md_efactura_username
+msgid "e-Factura API User"
+msgstr "Utilizator API e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_xml_name
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_xml_name
+msgid "e-Factura File Name"
+msgstr "Nume fișier e-Factura"
+
+#. module: l10n_md_efactura
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_md_efactura.view_move_form
+msgid "e-Factura Moldova"
+msgstr "e-Factura Moldova"
+
+#. module: l10n_md_efactura
+#: model:ir.actions.server,name:l10n_md_efactura.ir_cron_l10n_md_efactura_ir_actions_server
+msgid "e-Factura Moldova: update statuses and fetch bills"
+msgstr "e-Factura Moldova: actualizare stări și preluare facturi"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_uid
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_uid
+msgid "e-Factura Request ID"
+msgstr "Identificator cerere e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_company__l10n_md_efactura_endpoint
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_res_config_settings__l10n_md_efactura_endpoint
+msgid "e-Factura Service Address"
+msgstr "Adresa serviciului e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_state
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_state
+msgid "e-Factura Status"
+msgstr "Stare e-Factura"
+
+#. module: l10n_md_efactura
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_bank_statement_line__l10n_md_efactura_xml
+#: model:ir.model.fields,field_description:l10n_md_efactura.field_account_move__l10n_md_efactura_xml
+msgid "e-Factura XML"
+msgstr "XML e-Factura"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "e-Factura did not execute the request. %s"
+msgstr "e-Factura nu a executat cererea. %s"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "e-Factura did not register the invoice. %s"
+msgstr "e-Factura nu a înregistrat factura. %s"
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "e-Factura did not return the invoice %s."
+msgstr "e-Factura nu a returnat factura %s."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "e-Factura does not find the invoice %s."
+msgstr "e-Factura nu găsește factura %s."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/models/account_move.py:0
+msgid "e-Factura is not active for %s."
+msgstr "e-Factura nu este activă pentru %s."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "e-Factura refused the API user or its password."
+msgstr "e-Factura a refuzat utilizatorul API sau parola."
+
+#. module: l10n_md_efactura
+#. odoo-python
+#: code:addons/l10n_md_efactura/efactura_client.py:0
+msgid "e-Factura reported an error: %s"
+msgstr "e-Factura a raportat o eroare: %s"

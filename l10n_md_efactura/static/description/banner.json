@@ -1,0 +1,12 @@
+{
+  "title": "Moldova - e-Factura",
+  "summary": "Invoices to and from the SFS e-Factura system",
+  "edition": "community",
+  "features": [
+    "Send invoices as drafts to e-Factura",
+    "Fiscal number and status in Odoo",
+    "Supplier invoices as draft bills"
+  ],
+  "screenshot": "abstract",
+  "theme": "efactura"
+}
