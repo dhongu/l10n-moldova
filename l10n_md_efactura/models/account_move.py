@@ -78,7 +78,7 @@ class AccountMove(models.Model):
 
     def _l10n_md_efactura_is_locked(self):
         self.ensure_one()
-        return self.move_type == "out_invoice" and not self._l10n_md_efactura_can_send()
+        return self.move_type == "out_invoice" and self.l10n_md_efactura_state not in RESENDABLE_STATES
 
     def _l10n_md_efactura_can_send(self):
         self.ensure_one()
@@ -89,14 +89,14 @@ class AccountMove(models.Model):
         # EXTENDS 'account'
         res = super()._compute_show_reset_to_draft_button()
         for move in self:
-            if move.move_type == "out_invoice" and move.l10n_md_efactura_state not in RESENDABLE_STATES:
+            if move._l10n_md_efactura_is_locked():
                 move.show_reset_to_draft_button = False
         return res
 
     def button_draft(self):
         # EXTENDS 'account'
         for move in self:
-            if move.move_type == "out_invoice" and move.l10n_md_efactura_state not in RESENDABLE_STATES:
+            if move._l10n_md_efactura_is_locked():
                 raise UserError(
                     self.env._("Invoice %s is active in e-Factura. Cancel it in the SFS portal first.", move.name)
                 )
