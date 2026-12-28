@@ -268,6 +268,20 @@ class TestEfactura(AccountTestInvoicingCommon):
         self.assertNotEqual(invoice.l10n_md_efactura_uid, first_uid)
         self.assertFalse(invoice.l10n_md_efactura_number)
 
+    def test_resend_refused(self):
+        """When the new attempt is refused, the rejected invoice keeps its identification."""
+        invoice = self._invoice()
+        self._send(invoice)
+        self.sfs.invoices = [{"seria": "EAA", "number": "000004664", "status": "2"}]
+        invoice.action_l10n_md_efactura_update()
+        names = ["state", "seria", "number", "uid", "xml"]
+        before = [invoice[f"l10n_md_efactura_{name}"] for name in names]
+        self.assertTrue(all(before))
+        self.sfs.post_answer = "<a:Status>3</a:Status>"
+        self.assertTrue(invoice.with_context(bin_size=True)._l10n_md_efactura_send())
+        invoice.invalidate_recordset()
+        self.assertEqual([invoice[f"l10n_md_efactura_{name}"] for name in names], before)
+
     def test_timeout_registered(self):
         """A lost answer does not lead to a second invoice, when SFS has the first one."""
         invoice = self._invoice()

@@ -208,7 +208,20 @@ class AccountMove(models.Model):
         except EfacturaError as error:
             return [str(error)]
 
-        previous_state = self.l10n_md_efactura_state != "to_check" and self.l10n_md_efactura_state
+        # put back if SFS refuses the new attempt: they identify the rejected or cancelled invoice
+        move = self.with_context(bin_size=False)
+        previous = {
+            name: move[name]
+            for name in (
+                "l10n_md_efactura_state",
+                "l10n_md_efactura_uid",
+                "l10n_md_efactura_seria",
+                "l10n_md_efactura_number",
+                "l10n_md_efactura_xml",
+            )
+        }
+        if previous["l10n_md_efactura_state"] == "to_check":
+            previous["l10n_md_efactura_state"] = False
         external_id = str(uuid.uuid4())
         content = self._l10n_md_efactura_build_xml(external_id)
         self.write(
@@ -231,7 +244,7 @@ class AccountMove(models.Model):
             if error.ambiguous:
                 errors.append(self.env._("The invoice may be registered. Update its status before you send it again."))
             else:
-                self.l10n_md_efactura_state = previous_state
+                self.write(previous)
         if can_commit:
             self.env.cr.commit()  # pylint: disable=invalid-commit
         return errors
