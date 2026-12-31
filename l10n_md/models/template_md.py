@@ -13,8 +13,6 @@ class AccountChartTemplate(models.AbstractModel):
         return {
             'name': 'Moldova',
             'code_digits': '3',
-            'property_account_receivable_id': 'pcg_221',
-            'property_account_payable_id': 'pcg_521',
         }
 
     @template('md', 'res.company')
@@ -31,5 +29,7 @@ class AccountChartTemplate(models.AbstractModel):
                 'account_purchase_tax_id': 'vat_20_p',
                 'income_account_id': 'pcg_611',
                 'expense_account_id': 'pcg_711',
+                'receivable_account_id': 'pcg_221',
+                'payable_account_id': 'pcg_521',
             },
         }
