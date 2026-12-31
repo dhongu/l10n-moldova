@@ -7,4 +7,8 @@
 5. Click *Test Connection*. Odoo shows the name of the company from the taxpayer register.
 
 The currency of the company must be MDL. For a partner registered for VAT, fill in *VAT Code
-(Moldova)* on the *Invoicing* tab. This code is not the IDNO.
+(Moldova)* on the *Accounting* tab. In Odoo Community, the tab is *Invoicing*. This code is not the IDNO.
+
+![Settings, section e-Factura Moldova, with the API user, the password and the result of the connection test](static/description/en/01_configurare_conexiune.png)
+
+![Partner with the IDNO in the Tax ID field and the VAT Code (Moldova) on the Accounting tab](static/description/en/02_partener_cod_tva.png)
