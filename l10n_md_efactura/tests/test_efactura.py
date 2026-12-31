@@ -1,14 +1,13 @@
 # ©  2026 Terrabit
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 
-import base64
 from html import escape
 from unittest.mock import patch
 
 import requests
 
 from odoo import Command
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -109,7 +108,7 @@ class TestEfactura(AccountTestInvoicingCommon):
         )
         cls.env["res.partner.bank"].create(
             {
-                "acc_number": "MD24AG000225100013104168",
+                "account_number": "MD24AG000225100013104168",
                 "partner_id": cls.company.partner_id.id,
                 "allow_out_payment": True,
             }
@@ -117,7 +116,6 @@ class TestEfactura(AccountTestInvoicingCommon):
         cls.buyer = cls.env["res.partner"].create(
             {
                 "name": "Buyer & Co",
-                "is_company": True,
                 "country_id": country.id,
                 "vat": BUYER_IDNO,
                 "street": "Puskin 2",
@@ -179,7 +177,7 @@ class TestEfactura(AccountTestInvoicingCommon):
         _operation, request = self.sfs.calls[-1]
         self.assertEqual(find(request, "Username").text, "api-user")
         content = find(request, "InvoicesXml").text
-        self.assertEqual(base64.b64decode(invoice.l10n_md_efactura_xml).decode(), content)
+        self.assertEqual(invoice.l10n_md_efactura_xml.content.decode(), content)
         document = parse_xml(content)
         self.assertEqual(find(document, "Supplier").get("IDNO"), SUPPLIER_IDNO)
         self.assertEqual(find(document, "Buyer").get("Title"), "Buyer & Co")
@@ -199,11 +197,13 @@ class TestEfactura(AccountTestInvoicingCommon):
         )
 
     def test_foreign_currency(self):
-        """An invoice in another currency is sent with its amounts in MDL."""
+        """An invoice in another currency is sent with its amounts in MDL.
+
+        Odoo 20 applies a rate from the day after its date."""
         euro = self.env.ref("base.EUR")
         euro.active = True
         self.env["res.currency.rate"].create(
-            {"currency_id": euro.id, "company_id": self.company.id, "name": "2026-12-01", "inverse_company_rate": 20}
+            {"currency_id": euro.id, "company_id": self.company.id, "name": "2026-11-30", "inverse_company_rate": 20}
         )
         invoice = self._invoice(currency_id=euro.id)
         self.assertEqual((invoice.amount_total, invoice.amount_total_signed), (324, 6480))
@@ -212,6 +212,41 @@ class TestEfactura(AccountTestInvoicingCommon):
             [row.get(name) for name in ("UnitPriceWithoutTVA", "TotalPriceWithoutTVA", "TotalTVA", "TotalPrice")],
             ["1800.00", "5400.00", "1080.00", "6480.00"],
         )
+
+    def test_xml_label_and_bank(self):
+        """The row has the product with its description; the bank account has the bank name and BIC."""
+        self.company.partner_id.bank_ids.write({"bank_name": "Exemplu Bank", "bank_bic": "exmmmd2x"})
+        product = self.env["product.product"].create(
+            {"name": "Paper", "default_code": "P1", "description_sale": "80 g", "type": "consu"}
+        )
+        line = Command.create({"product_id": product.id, "price_unit": 10, "tax_ids": [Command.set(self.tax_sale.ids)]})
+        invoice = self._invoice(invoice_line_ids=[line])
+        document = parse_xml(invoice._l10n_md_efactura_build_xml("id"))
+        self.assertEqual(find(document, "Row").get("Name"), "[P1] Paper\n80 g")
+        self.assertEqual(
+            dict(find(document, "BankAccount").attrib),
+            {"Account": "MD24AG000225100013104168", "BranchTitle": "Exemplu Bank", "BranchCode": "EXMMMD2X"},
+        )
+
+    def test_idno(self):
+        """Odoo stores any Tax ID of Moldova as typed; the module accepts only a valid IDNO."""
+        for vat, idno in (
+            (BUYER_IDNO, BUYER_IDNO),
+            (f"MD{BUYER_IDNO}", BUYER_IDNO),
+            ("1002600004031", False),  # wrong check digit
+            ("0600001", False),
+            (False, False),
+        ):
+            with self.subTest(vat=vat):
+                self.buyer.vat = vat
+                self.assertEqual(self.buyer.vat, vat)
+                self.assertEqual(self.buyer._l10n_md_get_idno(), idno)
+        self.buyer.vat = BUYER_IDNO
+        contact = self.env["res.partner"].create({"name": "Contact", "parent_id": self.buyer.id})
+        self.assertEqual(contact._l10n_md_get_idno(), BUYER_IDNO)
+        # the validation of the other countries, once in `base_vat`, needs no other module
+        with self.assertRaises(ValidationError):
+            self.buyer.write({"country_id": self.env.ref("base.ro").id, "vat": "RO1234567890"})
 
     def test_request_field_order(self):
         """The service reads the elements in the order of its contract."""
@@ -223,7 +258,7 @@ class TestEfactura(AccountTestInvoicingCommon):
     def test_missing_data(self):
         """Missing data is named and nothing is sent."""
         self.buyer.write({"vat": False, "city": False})
-        self.company.partner_id.bank_ids.unlink()
+        self.company.partner_id.bank_ids.sudo().unlink()
         invoice = self._invoice()
         with self.assertRaises(UserError) as error:
             self._send(invoice)
@@ -274,13 +309,15 @@ class TestEfactura(AccountTestInvoicingCommon):
         self._send(invoice)
         self.sfs.invoices = [{"seria": "EAA", "number": "000004664", "status": "2"}]
         invoice.action_l10n_md_efactura_update()
-        names = ["state", "seria", "number", "uid", "xml"]
+        names = ["state", "seria", "number", "uid"]
         before = [invoice[f"l10n_md_efactura_{name}"] for name in names]
-        self.assertTrue(all(before))
+        xml_before = invoice.l10n_md_efactura_xml.content
+        self.assertTrue(all(before) and xml_before)
         self.sfs.post_answer = "<a:Status>3</a:Status>"
-        self.assertTrue(invoice.with_context(bin_size=True)._l10n_md_efactura_send())
+        self.assertTrue(invoice._l10n_md_efactura_send())
         invoice.invalidate_recordset()
         self.assertEqual([invoice[f"l10n_md_efactura_{name}"] for name in names], before)
+        self.assertEqual(invoice.l10n_md_efactura_xml.content, xml_before)
 
     def test_timeout_registered(self):
         """A lost answer does not lead to a second invoice, when SFS has the first one."""
@@ -378,7 +415,8 @@ class TestEfactura(AccountTestInvoicingCommon):
         self.assertEqual(bill.invoice_line_ids.tax_ids, self.tax_purchase)
         self.assertEqual(bill.partner_id.vat, BUYER_IDNO)
         self.assertEqual(bill.partner_id.name, "Furnizor SRL")
-        self.assertIn("Furnizor SRL", base64.b64decode(bill.l10n_md_efactura_xml).decode())
+        self.assertTrue(bill.partner_id.is_company)
+        self.assertIn("Furnizor SRL", bill.l10n_md_efactura_xml.content.decode())
         self.assertTrue(self.company.l10n_md_efactura_last_fetch)
 
     def test_fetch_unknown_vat(self):

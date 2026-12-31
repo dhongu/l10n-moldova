@@ -6,7 +6,7 @@ The service of SFS is simulated by `FakeSfs`: nothing leaves the computer. The c
 fiscal codes and the bank account are fictitious.
 
 Run it for this class only, otherwise the screenshots of the other modules are written again:
-    ./odoo/odoo-bin -c odoo.conf -d <db> --stop-after-init \
+    python odoo/odoo-bin -c odoo.conf -d <db> --stop-after-init \
         -i l10n_md_efactura,l10n_md,accountant,deltatech_doc_screenshots \
         --test-tags=/l10n_md_efactura:TestEfacturaScreenshots
 """
@@ -45,7 +45,7 @@ BILL_XML = f"""<Documents><Document><SupplierInfo>
 
 WAIT = "await new Promise((resolve) => setTimeout(resolve, %d));"
 SEND = "button[name='action_invoice_sent']"
-TAB = "a.nav-link[name='l10n_md_efactura']"
+TAB = "button.nav-link[name='l10n_md_efactura']"
 MODAL_SEND = ".modal button[name='action_send_and_print']"
 PAYABLES = "[data-menu-xmlid='account.menu_finance_payables']"
 FETCH = "[data-menu-xmlid='l10n_md_efactura.menu_fetch_bills']"
@@ -124,10 +124,14 @@ class TestEfacturaScreenshots(ScreenshotCase or object):
         )
         # these positions of l10n_md have no country, so they would match every partner
         cls.env["account.fiscal.position"].search([("company_id", "=", cls.company.id)]).auto_apply = False
+        # l10n_md does not set them on 20.0: its template still has the property names of 19.0
+        chart = cls.env["account.chart.template"].with_company(cls.company)
+        cls.company.receivable_account_id = chart.ref("pcg_221")
+        cls.company.payable_account_id = chart.ref("pcg_521")
         cls.company.partner_id.l10n_md_vat_code = "0000018"
         cls.env["res.partner.bank"].create(
             {
-                "acc_number": "MD21EXMM0000000000012345",
+                "account_number": "MD21EXMM0000000000012345",
                 "partner_id": cls.company.partner_id.id,
                 "allow_out_payment": True,
             }
@@ -136,7 +140,6 @@ class TestEfacturaScreenshots(ScreenshotCase or object):
     @classmethod
     def _create_documents(cls):
         partner = {
-            "is_company": True,
             "country_id": cls.env.ref("base.md").id,
             "lang": "ro_RO",
             "invoice_sending_method": "manual",
@@ -253,7 +256,7 @@ class TestEfacturaScreenshots(ScreenshotCase or object):
                 "url": f"id={self.buyer.id}&model=res.partner&view_type=form&menu_id={menu}",
                 "name": "02_partener_cod_tva.png",
                 "wait": ".o_form_view",
-                "eval": click("a.nav-link[name='accounting']"),
+                "eval": click("button.nav-link[name='accounting']"),
                 "highlight": ["div[name='vat']", "div[name='l10n_md_vat_code']"],
             },
             self._form(
@@ -306,7 +309,7 @@ class TestEfacturaScreenshots(ScreenshotCase or object):
                 eval=click(TAB),
                 highlight=["div[name='l10n_md_efactura_state']", "div[name='l10n_md_efactura_xml']"],
             ),
-            self._form(bill, "10_factura_furnizor_nota.png", click_tab="Journal Items"),
+            self._form(bill, "10_factura_furnizor_nota.png", eval=click("button.nav-link[name='aml_tab']")),
             self._form(self.incomplete, "11_date_lipsa.png", click_btn=SEND, wait_after=".modal .o_form_view")
             | {"eval": click(MODAL_SEND, pause=4000)},
             self._form(

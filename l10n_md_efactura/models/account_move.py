@@ -1,6 +1,5 @@
 # ©  2026 Terrabit
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
-import base64
 import logging
 import uuid
 from datetime import timedelta
@@ -11,6 +10,7 @@ from lxml import etree
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_round
+from odoo.tools.binary import BinaryBytes
 
 from ..efactura_client import ROLE_BUYER, ROLE_SUPPLIER, EfacturaError, find, parse_xml, text
 
@@ -119,11 +119,9 @@ class AccountMove(models.Model):
             errors.append(self.env._("%s: the bank account is missing.", self.company_id.display_name))
         for line in self.invoice_line_ids.filtered(lambda line: line.display_type == "product"):
             if len(line.tax_ids) != 1 or line.tax_ids.amount_type != "percent":
-                errors.append(
-                    self.env._("Line “%s” must have exactly one percentage VAT.", line.name or line.product_id.name)
-                )
+                errors.append(self.env._("Line “%s” must have exactly one percentage VAT.", line.label))
             if not line.quantity:
-                errors.append(self.env._("Line “%s” has no quantity.", line.name or line.product_id.name))
+                errors.append(self.env._("Line “%s” has no quantity.", line.label))
         return errors
 
     def _l10n_md_efactura_get_supplier_bank(self):
@@ -142,10 +140,10 @@ class AccountMove(models.Model):
                 values["CodTVA"] = partner.l10n_md_vat_code
             node = etree.SubElement(parent, tag, values)
             if bank:
-                account = {"Account": bank.sanitized_acc_number or bank.acc_number}
-                if bank.bank_id:
-                    account["BranchTitle"] = bank.bank_id.name
-                    account["BranchCode"] = bank.bank_id.bic or ""
+                account = {"Account": bank.sanitized_account_number or bank.account_number}
+                if bank.bank_name:
+                    account["BranchTitle"] = bank.bank_name
+                    account["BranchCode"] = bank.bank_bic or ""
                 etree.SubElement(node, "BankAccount", account)
 
         def amount(value, digits=2):
@@ -174,7 +172,7 @@ class AccountMove(models.Model):
                 "Row",
                 {
                     "Code": line.product_id.default_code or str(index),
-                    "Name": line.name or line.product_id.name or "",
+                    "Name": line.label or "",
                     "UnitOfMeasure": line.product_uom_id.name or "",
                     "Quantity": f"{float_round(quantity, precision_digits=6):.6f}".rstrip("0").rstrip("."),
                     "UnitPriceWithoutTVA": amount(untaxed / quantity),
@@ -209,17 +207,17 @@ class AccountMove(models.Model):
             return [str(error)]
 
         # put back if SFS refuses the new attempt: they identify the rejected or cancelled invoice
-        move = self.with_context(bin_size=False)
         previous = {
-            name: move[name]
+            name: self[name]
             for name in (
                 "l10n_md_efactura_state",
                 "l10n_md_efactura_uid",
                 "l10n_md_efactura_seria",
                 "l10n_md_efactura_number",
-                "l10n_md_efactura_xml",
             )
         }
+        # a copy, because the value of the field reads the attachment that is overwritten below
+        previous["l10n_md_efactura_xml"] = BinaryBytes(self.l10n_md_efactura_xml.content)
         if previous["l10n_md_efactura_state"] == "to_check":
             previous["l10n_md_efactura_state"] = False
         external_id = str(uuid.uuid4())
@@ -230,7 +228,7 @@ class AccountMove(models.Model):
                 "l10n_md_efactura_uid": external_id,
                 "l10n_md_efactura_seria": False,
                 "l10n_md_efactura_number": False,
-                "l10n_md_efactura_xml": base64.b64encode(content.encode()),
+                "l10n_md_efactura_xml": BinaryBytes(content.encode()),
             }
         )
         if can_commit:
@@ -392,7 +390,7 @@ class AccountMove(models.Model):
                 "l10n_md_efactura_state": state,
                 "l10n_md_efactura_seria": found["seria"],
                 "l10n_md_efactura_number": found["number"],
-                "l10n_md_efactura_xml": base64.b64encode(content.encode()),
+                "l10n_md_efactura_xml": BinaryBytes(content.encode()),
                 "invoice_line_ids": [
                     fields.Command.create(
                         {
@@ -454,7 +452,6 @@ class AccountMove(models.Model):
                 "street": node.get("Address"),
                 "country_id": self.env.ref("base.md").id,
                 "l10n_md_vat_code": node.get("CodTVA"),
-                "is_company": True,
             }
         )
 

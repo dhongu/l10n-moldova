@@ -107,7 +107,8 @@ Testul citește compania din registrul contribuabililor și nu modifică nimic �
 9. Dacă partenerul este plătitor de TVA, completați **Cod TVA (Moldova)** în pagina **Contabilitate**, grupul
    **Moldova**. În ediția Community, pagina se numește **Facturare**.
 
-Codul TVA nu este IDNO-ul: sunt două coduri diferite. Grupul **Moldova** apare doar la companiile cu țara Moldova.
+Codul TVA nu este IDNO-ul: sunt două coduri diferite. Grupul **Moldova** apare doar la companiile cu țara Moldova. În
+Odoo 20, un partener este companie doar dacă are codul fiscal completat. Completați întâi **CIF**, apoi codul TVA.
 
 ![Fișa partenerului Client Exemplu SRL, din Moldova: câmpul CIF conține IDNO-ul 1000000000029, iar în pagina Contabilitate, grupul Moldova, câmpul Cod TVA (Moldova) are valoarea 0000029](../static/description/02_partener_cod_tva.png)
 
@@ -119,7 +120,7 @@ Codul TVA nu este IDNO-ul: sunt două coduri diferite. Grupul **Moldova** apare 
 2. Apăsați **Trimite**. Verificați că opțiunea **Trimitere la e-Factura (Moldova)** este selectată.
 3. Apăsați **Generează**. Dacă ați selectat și trimiterea prin e-mail, butonul se numește **Trimite**.
 
-![Fereastra Trimite, deschisă din factura client postată INV/2026/00001: opțiunea Trimitere la e-Factura (Moldova) este selectată, opțiunile prin e-mail și prin Poștă nu sunt, iar dedesubt este butonul Generează](../static/description/03_trimitere_factura.png)
+![Fereastra Trimite, deschisă din factura client postată INV/2026/00001: opțiunea Trimitere la e-Factura (Moldova) este selectată, opțiunea prin e-mail nu este, iar dedesubt este butonul Generează](../static/description/03_trimitere_factura.png)
 
 Odoo verifică întâi datele: moneda companiei, IDNO-urile, adresele, contul bancar, TVA-ul și cantitatea de pe fiecare
 linie. Dacă lipsește ceva, Odoo afișează lista și nu trimite nimic.
@@ -171,6 +172,9 @@ Extras din fișierul XML al unei facturi de 2 × 1.500 MDL, cu TVA 20%:
 La o factură în altă monedă, sumele din XML sunt în MDL, la cursul facturii. Data livrării este cea de pe factură. Dacă
 lipsește, modulul trimite data facturii. Unitatea de măsură are denumirea din limba utilizatorului care trimite.
 
+**Atenție:** în Odoo 20, un curs valutar se aplică din ziua următoare datei lui. Pentru facturile din 10 decembrie,
+introduceți cursul cu data de 9 decembrie. Dacă îl introduceți cu data de 10 decembrie, factura folosește cursul anterior.
+
 ### Pasul 3 — Semnați în portal și urmăriți starea
 
 1. Persoana autorizată semnează factura în portalul SFS.
@@ -205,7 +209,9 @@ Pentru o privire de ansamblu, afișați în lista de facturi coloana opțională
 
 2. Citiți mesajul „Facturi noi: …”. Facturile noi apar în listă, în starea **Ciornă**.
 
-![Lista facturilor furnizor după preluare: mesajul „Facturi noi: 1” și o factură nouă, în starea Ciornă, de la Papetărie Exemplu SRL, cu referința EBB 000000201 și totalul de 4.080,00 L](../static/description/07_facturi_preluate.png)
+![Lista facturilor furnizor după preluare: mesajul „Facturi noi: 1” și o factură nouă, în starea Ciornă, de la Papetărie Exemplu SRL, cu referința EBB 000000201 și totalul afișat cu minus, -4.080,00 L](../static/description/07_facturi_preluate.png)
+
+Lista afișează sumele facturilor furnizor cu minus. Pe factură, sumele sunt pozitive.
 
 Acțiunea planificată face și preluarea, la fiecare 4 ore. Regulile sunt aceleași:
 
@@ -228,9 +234,9 @@ o cuprinde.
 
 ![Pagina e-Factura Moldova a facturii furnizor: starea Trimisă la cumpărător, seria EBB, numărul 000000201 și fișierul efactura_EBB000000201.xml cu documentul original](../static/description/09_factura_furnizor_efactura.png)
 
-3. Deschideți pagina **Elemente jurnal**. Verificați contul fiecărei linii și taxa.
+3. Deschideți pagina **Elemente de jurnal**. Verificați contul fiecărei linii și taxa.
 
-![Pagina Elemente jurnal a facturii furnizor ciornă: debit 711 Costul vânzărilor 2.500,00 L și 900,00 L, debit 534 Datorii față de buget 680,00 L, credit 521 Datorii comerciale curente 4.080,00 L](../static/description/10_factura_furnizor_nota.png)
+![Pagina Elemente de jurnal a facturii furnizor ciornă: debit 711 Costul vânzărilor 2.500,00 L și 900,00 L, debit 534 Datorii față de buget 680,00 L, credit 521 Datorii comerciale curente 4.080,00 L](../static/description/10_factura_furnizor_nota.png)
 
 4. Dacă datele sunt corecte, apăsați **Confirmă**.
 
@@ -314,7 +320,6 @@ confirmarea facturilor, ca în Odoo standard. Exemplele folosesc planul din `l10
 | Modul | Rol |
 |---|---|
 | `account` | facturile, fereastra **Trimite**, notele contabile (dependență) |
-| `base_vat` | verificarea codului fiscal pe partener (dependență) |
 | `l10n_md` | planul de conturi și taxele pentru Moldova (opțional) |
 | `l10n_md_zip` | localitatea și raionul din codul poștal (opțional) |
 
@@ -397,7 +402,7 @@ simulate: testul nu trimite nimic la serviciul real.
 Regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> --stop-after-init \
+python odoo/odoo-bin -c odoo.conf -d <db> --stop-after-init \
     -i l10n_md_efactura,l10n_md,accountant,deltatech_doc_screenshots \
     --test-tags=/l10n_md_efactura:TestEfacturaScreenshots
 ```

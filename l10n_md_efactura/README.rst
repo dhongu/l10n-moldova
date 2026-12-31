@@ -17,7 +17,7 @@ Moldova - e-Factura
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--moldova-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-moldova/tree/19.0/l10n_md_efactura
+    :target: https://github.com/dhongu/l10n-moldova/tree/20.0/l10n_md_efactura
     :alt: dhongu/l10n-moldova
 
 |badge1| |badge2| |badge3|
@@ -86,7 +86,14 @@ Configuration
 
 The currency of the company must be MDL. For a partner registered for
 VAT, fill in *VAT Code (Moldova)* on the *Accounting* tab. In Odoo
-Community, the tab is *Invoicing*. This code is not the IDNO.
+Community, the tab is *Invoicing*. This code is not the IDNO. The field
+is visible for a company in Moldova. In Odoo 20, a partner is a company
+when its *Tax ID* is filled in.
+
+An invoice in another currency is sent in MDL, at the rate of the
+invoice. In Odoo 20, a currency rate applies from the day after its
+date. For the invoices of 10 December, enter the rate with the date 9
+December.
 
 |Settings, section e-Factura Moldova, with the API user, the password
 and the result of the connection test|
@@ -94,8 +101,8 @@ and the result of the connection test|
 |Partner with the IDNO in the Tax ID field and the VAT Code (Moldova) on
 the Accounting tab|
 
-.. |Settings, section e-Factura Moldova, with the API user, the password and the result of the connection test| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/01_configurare_conexiune.png
-.. |Partner with the IDNO in the Tax ID field and the VAT Code (Moldova) on the Accounting tab| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/02_partener_cod_tva.png
+.. |Settings, section e-Factura Moldova, with the API user, the password and the result of the connection test| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/01_configurare_conexiune.png
+.. |Partner with the IDNO in the Tax ID field and the VAT Code (Moldova) on the Accounting tab| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/02_partener_cod_tva.png
 
 Usage
 =====
@@ -144,6 +151,7 @@ scheduled action also fetches the bills.
 |Vendors menu with the item Fetch from e-Factura (Moldova)|
 
 Odoo shows the number of new bills and adds them to the list as drafts.
+The list shows the amounts of vendor bills with a minus sign.
 
 |List of vendor bills with a new draft bill and the message New bills:
 1|
@@ -191,17 +199,17 @@ Then an accounting administrator clicks *Reset e-Factura Status*.
 **Active invoice with an error.** You cannot reset an active invoice to
 draft. Cancel it in the portal, then click *Update Status*.
 
-.. |Send window of a posted invoice, with the option Send to e-Factura (Moldova) selected| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/03_trimitere_factura.png
-.. |Tab e-Factura Moldova of an invoice with the status Draft in e-Factura| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/04_ciorna_in_efactura.png
-.. |Tab e-Factura Moldova with the status Sent to buyer, the fiscal series and the fiscal number| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/05_stare_serie_numar.png
-.. |Vendors menu with the item Fetch from e-Factura (Moldova)| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/06_meniu_preluare.png
-.. |List of vendor bills with a new draft bill and the message New bills: 1| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/07_facturi_preluate.png
-.. |Draft vendor bill created from e-Factura, with two lines and their VAT| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/08_factura_furnizor_ciorna.png
-.. |Tab e-Factura Moldova of the vendor bill, with the series, the number and the original XML| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/09_factura_furnizor_efactura.png
-.. |Tab Journal Items of the draft vendor bill| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/10_factura_furnizor_nota.png
-.. |Message with the missing Tax ID and address of a customer| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/11_date_lipsa.png
-.. |Invoice with the status To be checked| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/12_de_verificat.png
-.. |Rejected invoice with the reason in the chatter| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/19.0/l10n_md_efactura/static/description/en/13_refuzata_de_cumparator.png
+.. |Send window of a posted invoice, with the option Send to e-Factura (Moldova) selected| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/03_trimitere_factura.png
+.. |Tab e-Factura Moldova of an invoice with the status Draft in e-Factura| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/04_ciorna_in_efactura.png
+.. |Tab e-Factura Moldova with the status Sent to buyer, the fiscal series and the fiscal number| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/05_stare_serie_numar.png
+.. |Vendors menu with the item Fetch from e-Factura (Moldova)| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/06_meniu_preluare.png
+.. |List of vendor bills with a new draft bill and the message New bills: 1| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/07_facturi_preluate.png
+.. |Draft vendor bill created from e-Factura, with two lines and their VAT| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/08_factura_furnizor_ciorna.png
+.. |Tab e-Factura Moldova of the vendor bill, with the series, the number and the original XML| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/09_factura_furnizor_efactura.png
+.. |Tab Journal Items of the draft vendor bill| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/10_factura_furnizor_nota.png
+.. |Message with the missing Tax ID and address of a customer| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/11_date_lipsa.png
+.. |Invoice with the status To be checked| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/12_de_verificat.png
+.. |Rejected invoice with the reason in the chatter| image:: https://raw.githubusercontent.com/dhongu/l10n-moldova/20.0/l10n_md_efactura/static/description/en/13_refuzata_de_cumparator.png
 
 Known issues / Roadmap
 ======================
@@ -217,6 +225,19 @@ Known issues / Roadmap
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-31)
+-----------------------
+
+**Changed**
+
+- Migration to Odoo 20.0. The Tax ID is validated by Odoo itself,
+  because the module ``base_vat`` does not exist anymore. The IDNO is
+  still validated by this module before sending.
+- The bank name and the BIC sent to e-Factura come from the bank
+  account, because Odoo 20 has no separate banks.
+- User guide, consultant sheet, screenshots and demo GIF made on Odoo
+  20.0.
 
 19.0.1.0.1 (2026-12-31)
 -----------------------
@@ -266,6 +287,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-moldova <https://github.com/dhongu/l10n-moldova/tree/19.0/l10n_md_efactura>`_ project on GitHub.
+This module is part of the `dhongu/l10n-moldova <https://github.com/dhongu/l10n-moldova/tree/20.0/l10n_md_efactura>`_ project on GitHub.
 
 You are welcome to contribute.

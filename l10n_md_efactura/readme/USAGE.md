@@ -33,7 +33,8 @@ Open *Accounting > Vendors > Fetch from e-Factura (Moldova)*. The scheduled acti
 
 ![Vendors menu with the item Fetch from e-Factura (Moldova)](static/description/en/06_meniu_preluare.png)
 
-Odoo shows the number of new bills and adds them to the list as drafts.
+Odoo shows the number of new bills and adds them to the list as drafts. The list shows the amounts of vendor
+bills with a minus sign.
 
 ![List of vendor bills with a new draft bill and the message New bills: 1](static/description/en/07_facturi_preluate.png)
 

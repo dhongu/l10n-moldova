@@ -3,7 +3,7 @@
 {
     "name": "Moldova - e-Factura",
     "summary": "Send invoices to the Moldovan e-Factura system (SFS), follow their status and fetch vendor bills",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Accounting/Localizations/EDI",
@@ -12,7 +12,7 @@
     "license": "LGPL-3",
     "consultant_sheet": "full",
     "development_status": "Beta",
-    "depends": ["account", "base_vat"],
+    "depends": ["account"],
     "data": [
         "data/ir_cron.xml",
         "views/account_move_views.xml",

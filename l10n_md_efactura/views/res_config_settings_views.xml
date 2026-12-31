@@ -30,7 +30,7 @@
                                 type="object"
                                 string="Test Connection"
                                 class="btn-link"
-                                icon="oi-arrow-right"
+                                icon="east"
                             />
                         </div>
                     </setting>
