@@ -4,7 +4,7 @@
     "name": "Moldova - City from ZIP",
     "summary": "Moldovan localities with postal code and district, filled in from the postal code",
     "version": "20.0.1.0.0",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "countries": ["md"],
