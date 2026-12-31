@@ -1,7 +1,7 @@
 {
     'name': 'Moldova - Accounting',
     'website': 'https://www.terrabit.ro',
-    'author': 'Terrabit',
+    'author': 'Terrabit, Dorin Hongu',
     'icon': '/account/static/description/l10n.png',
     'countries': ['md'],
     'category': 'Accounting/Localizations/Account Charts',
