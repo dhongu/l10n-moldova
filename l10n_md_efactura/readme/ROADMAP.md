@@ -1,0 +1,6 @@
+- Validate the XML with the XSD of SFS, which is available only after login.
+- Confirm how an exempt supply is written: a tax of 0% is now sent as `0`.
+- Send credit notes.
+- Accept or reject supplier invoices from Odoo.
+- Automated integration, with the signature applied by Odoo.
+- Transporter role and transport data.
